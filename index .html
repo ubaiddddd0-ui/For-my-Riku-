@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Princess 🍷</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Montserrat:wght@300;500&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --wine: #6b0d23;
+            --wine-light: #a63d56;
+            --soft-white: #fcfafb;
+            --text-dark: #2d050e;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #fdfcfb 0%, #e2d1c3 100%);
+            background-attachment: fixed;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-dark);
+        }
+
+        /* SCREENS */
+        .screen {
+            position: absolute;
+            width: 100%;
+            padding: 20px;
+            text-align: center;
+            display: none;
+            z-index: 10;
+            box-sizing: border-box;
+        }
+        .show { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+
+        /* PROFESSIONAL BOX */
+        .box {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 30px;
+            border: 1px solid rgba(107, 13, 35, 0.1);
+            box-shadow: 0 15px 35px rgba(107, 13, 35, 0.1);
+            max-width: 400px;
+            width: 90%;
+            position: relative;
+            z-index: 15;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: var(--wine);
+            margin-bottom: 20px;
+        }
+
+        p {
+            line-height: 1.6;
+            font-size: 1.1rem;
+            font-weight: 300;
+        }
+
+        /* BUTTONS */
+        .btn-container {
+            margin-top: 25px;
+            width: 100%;
+        }
+
+        .btn {
+            display: block;
+            margin: 12px auto;
+            padding: 15px 25px;
+            border: none;
+            border-radius: 50px;
+            font-size: 15px;
+            font-weight: 500;
+            width: 100%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .yes {
+            background: var(--wine);
+            color: white;
+            box-shadow: 0 4px 15px rgba(107, 13, 35, 0.3);
+        }
+        .yes:hover {
+            background: var(--wine-light);
+            transform: translateY(-2px);
+        }
+
+        .no {
+            background: transparent;
+            color: var(--wine);
+            border: 1.5px solid var(--wine);
+        }
+
+        /* ANIMATIONS */
+        .love-msg {
+            font-family: 'Dancing Script', cursive;
+            font-size: 32px;
+            color: var(--wine);
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .shake { animation: shake 0.4s; }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+
+        /* FLOATING HEARTS */
+        .bg-heart {
+            position: absolute;
+            bottom: -50px;
+            opacity: 0.2;
+            color: var(--wine);
+            pointer-events: none;
+            animation: float linear forwards;
+            z-index: 1;
+        }
+        @keyframes float {
+            to { transform: translateY(-110vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="screen show" id="start">
+    <div class="box">
+        <h1>Hello Riku 🍷</h1>
+        <p>A message specially for my Princess...</p>
+    </div>
+</div>
+
+<div class="screen" id="textScreen">
+    <div class="box">
+        <p id="text-content"></p>
+    </div>
+</div>
+
+<div class="screen" id="options">
+    <div class="box" id="optionBox">
+        <h2 style="font-size: 1.2rem; margin-bottom: 20px;">Will you forgive me?</h2>
+        <div class="btn-container">
+            <button class="btn yes" onclick="forgive()">Haan, Maaf kiya 🤍</button>
+            <button class="btn no" id="noBtn" onclick="notForgive()">Nahi! 😤</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const start = document.getElementById('start');
+    const textScreen = document.getElementById('textScreen');
+    const options = document.getElementById('options');
+    const textContent = document.getElementById('text-content');
+    const noBtn = document.getElementById('noBtn');
+    const optionBox = document.getElementById('optionBox');
+
+    let step = 0;
+    let runCount = 0;
+
+    function showText(msg, next) {
+        start.classList.remove("show");
+        options.classList.remove("show");
+        textScreen.classList.add("show");
+        textContent.innerHTML = msg;
+
+        // Dynamic timing based on content length
+        let waitTime = Math.max(2500, msg.length * 60);
+
+        setTimeout(() => {
+            if (next) {
+                textScreen.classList.remove("show");
+                next();
+            }
+        }, waitTime);
+    }
+
+    // Initial sequence
+    setTimeout(() => {
+        showText(
+            "I'm truly sorry if I hurt you last night. <br><br>I know I made a mistake, and it's been weighing on my heart. 😔",
+            () => options.classList.add("show")
+        );
+    }, 2500);
+
+    function forgive() {
+        showText(
+            "<div class='love-msg'>Thank you so much, My Queen! 🤍<br><br>I promise to make it up to you. <br>I love you infinitely, Arika. ❤️</div>"
+        );
+    }
+
+    function notForgive() {
+        step++;
+        optionBox.classList.add("shake");
+        setTimeout(() => optionBox.classList.remove("shake"), 400);
+
+        let messages = [
+            "Mera bacha please mujhe maaf karden na 😭<br>Daddy ka cute sa piyaara baby 🐥🍼",
+            "Mera piyaara sa penguin 🐧<br>Daddy ka janu pleaseeeeeee 🥺",
+            "Ek last chance please meri jaan? 🥺❤️"
+        ];
+
+        let msg = messages[Math.min(step - 1, messages.length - 1)];
+        showText(msg, () => options.classList.add("show"));
+
+        if (step >= 3) {
+            noBtn.onmouseover = moveButton; // Professional touch: button dodges mouse
+            noBtn.onclick = moveButton;
+        }
+    }
+
+    function moveButton() {
+        runCount++;
+        const x = Math.random() * (window.innerWidth - 150) - (window.innerWidth / 2 - 75);
+        const y = Math.random() * (window.innerHeight - 100) - (window.innerHeight / 2 - 50);
+        
+        noBtn.style.position = "absolute";
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+        
+        if (runCount > 8) noBtn.style.opacity = "0";
+    }
+
+    // Elegant Background Elements
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "bg-heart";
+        heart.innerHTML = ["💋", "✨", "🤍", "🌸", "💍"][Math.floor(Math.random() * 5)];
+        heart.style.left = Math.random() * 100 + "%";
+        heart.style.fontSize = (15 + Math.random() * 15) + "px";
+        heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 10000);
+    }, 400);
+</script>
+
+</body>
+</html>
